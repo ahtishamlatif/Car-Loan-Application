@@ -1,0 +1,79 @@
+.title {
+  text-align: center;
+  margin-bottom: 25px;
+  font-weight: bold;
+  color: #1976d2;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.input-field {
+  width: 45%;
+  min-width: 250px;
+}
+
+button {
+  margin-top: 10px;
+}
+
+/* Sidebar Styling */
+.alert-sidebar {
+  position: fixed;
+  top: 20px;
+  right: -350px;
+  width: 300px;
+  padding: 15px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 1000;
+  transition: right 0.5s ease-in-out, opacity 0.5s ease-in-out;
+  opacity: 0;
+}
+
+.alert-sidebar.show {
+  right: 20px;
+  opacity: 1;
+}
+
+.alert-sidebar.success {
+  background-color: #4caf50;
+}
+
+.alert-sidebar.failure {
+  background-color: #f44336;
+}
+
+.alert-sidebar .close-btn {
+  float: right;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Results Styling */
+.results-container {
+  margin-top: 20px;
+}
+
+.result-card {
+  margin: 15px 0;
+  padding: 20px;
+}
+
+.approved {
+  color: green;
+  font-weight: bold;
+}
+
+.rejected {
+  color: red;
+  font-weight: bold;
+}

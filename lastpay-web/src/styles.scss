@@ -1,0 +1,35 @@
+// Import Angular Material theming utilities
+@use '@angular/material' as mat;
+
+// Apply Material 3 theming with Azure/Blue palettes
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  // Default to light theme
+  color-scheme: light;
+
+  // Background + text colors using Material system vars
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  margin: 0; // reset browser margin
+}
+
+// Global styles
+html, body { 
+  height: 100%; 
+}
+body { 
+  margin: 0; 
+  font-family: Roboto, "Helvetica Neue", sans-serif; 
+}

@@ -1,0 +1,95 @@
+<h2 class="title">Customer Loan & Car Request</h2>
+
+<!-- Form Section -->
+<form #form="ngForm" (ngSubmit)="submitRequest(); $event.preventDefault()" class="form">
+  <mat-form-field appearance="outline" class="input-field">
+    <mat-label>Name</mat-label>
+    <input matInput [(ngModel)]="customer.name" name="name" required />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="input-field">
+    <mat-label>Email</mat-label>
+    <input matInput [(ngModel)]="customer.email" name="email" required />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="input-field">
+    <mat-label>Phone</mat-label>
+    <input matInput [(ngModel)]="customer.phone" name="phone" required />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="input-field">
+    <mat-label>Car Model</mat-label>
+    <input matInput [(ngModel)]="customer.carModel" name="carModel" required />
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit">Submit</button>
+</form>
+
+<!-- Sidebar Message -->
+<div *ngIf="result"
+     class="alert-sidebar"
+     [ngClass]="{'success': result.success, 'failure': !result.success, 'show': showSidebar}">
+  <span class="close-btn" (click)="closeSidebar()">×</span>
+  <p>{{ result.message }}</p>
+
+  <ul *ngIf="result.errors?.length">
+    <li *ngFor="let err of result.errors">{{ err }}</li>
+  </ul>
+</div>
+
+<!-- Results Tabs -->
+<div *ngIf="result && result.success && result.data" class="results-container">
+  <mat-tab-group>
+    
+    <!-- Customer -->
+    <mat-tab label="Customer">
+      <mat-card class="result-card">
+        <mat-card-title>👤 Customer Details</mat-card-title>
+        <mat-card-content>
+          <p><strong>Name:</strong> {{ result.data.name }}</p>
+          <p><strong>Email:</strong> {{ result.data.email }}</p>
+          <p><strong>Phone:</strong> {{ result.data.phone }}</p>
+        </mat-card-content>
+      </mat-card>
+    </mat-tab>
+
+    <!-- Car -->
+    <mat-tab label="Car">
+      <mat-card class="result-card">
+        <mat-card-title>🚗 Car Details</mat-card-title>
+        <mat-card-content>
+          <p><strong>Model:</strong> {{ result.data.car.model }}</p>
+          <p><strong>Specs:</strong> {{ result.data.car.specs }}</p>
+          <p><strong>Price:</strong> {{ result.data.car.price | currency:'USD' }}</p>
+        </mat-card-content>
+      </mat-card>
+    </mat-tab>
+
+    <!-- Bank -->
+    <mat-tab label="Bank">
+      <mat-card class="result-card">
+        <mat-card-title>🏦 Bank Details</mat-card-title>
+        <mat-card-content>
+          <p><strong>Status:</strong>
+            <span [ngClass]="{approved: result.data.bank.approved, rejected: !result.data.bank.approved}">
+              {{ result.data.bank.approved ? 'Approved ✅' : 'Rejected ❌' }}
+            </span>
+          </p>
+          <p><strong>Loan Amount:</strong> {{ result.data.bank.loanAmount | currency:'USD' }}</p>
+        </mat-card-content>
+      </mat-card>
+    </mat-tab>
+
+    <!-- Insurance -->
+    <mat-tab label="Insurance">
+      <mat-card class="result-card">
+        <mat-card-title>🛡 Insurance Details</mat-card-title>
+        <mat-card-content>
+          <p><strong>Premium:</strong> {{ result.data.insurance.premium | currency:'USD' }}</p>
+        </mat-card-content>
+      </mat-card>
+    </mat-tab>
+
+  </mat-tab-group>
+</div>
+

@@ -1,0 +1,20 @@
+server:
+  port: 8001
+
+spring:
+  application:
+    name: LastPay
+
+  datasource:
+    url: jdbc:sqlserver://ST563AHTISHAM;DatabaseName=lastpay;responseBuffering=full;encrypt=false;trustServerCertificate=true;
+    username: sa
+    password: 998877
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServerDialect
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
